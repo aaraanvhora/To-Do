@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glass To-Do | Productivity App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loader-orb"></div>
+    <p>Preparing your workspace...</p>
+  </div>
+
+  <div class="app-bg"></div>
+
+  <header class="top-header glass sticky">
+    <div class="header-left">
+      <h1><i class="fa-solid fa-check-double"></i> Glass To-Do</h1>
+      <p id="greetingText">Hello! Plan your day beautifully.</p>
+    </div>
+    <div class="header-right">
+      <span id="liveDate" class="date-pill"></span>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="add-task-panel glass reveal">
+      <h2>Add Task</h2>
+      <form id="taskForm" class="task-form">
+        <div class="field-wrap">
+          <input
+            id="taskInput"
+            type="text"
+            placeholder="What do you need to do?"
+            required
+          />
+        </div>
+
+        <div class="grid-fields">
+          <div class="field-wrap">
+            <label for="categorySelect">Category</label>
+            <select id="categorySelect">
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+              <option value="Study">Study</option>
+              <option value="Shopping">Shopping</option>
+            </select>
+          </div>
+          <div class="field-wrap">
+            <label for="prioritySelect">Priority</label>
+            <select id="prioritySelect">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="field-wrap">
+            <label for="dueDateInput">Due date</label>
+            <input id="dueDateInput" type="date" />
+          </div>
+          <button type="submit" class="primary-btn add-btn">
+            <i class="fa-solid fa-plus"></i> Add Task
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="controls-panel glass reveal">
+      <div class="search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="searchInput" type="text" placeholder="Search tasks..." />
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+      <button id="clearCompletedBtn" class="danger-btn">
+        <i class="fa-solid fa-trash-can"></i> Clear Completed
+      </button>
+    </section>
+
+    <section class="stats-panel glass reveal">
+      <div class="counter-pill">
+        <i class="fa-solid fa-list-check"></i>
+        <span id="taskCounter">0 tasks</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>Progress</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tasks-panel reveal">
+      <ul id="taskList" class="task-list"></ul>
+
+      <div id="emptyState" class="empty-state glass">
+        <i class="fa-regular fa-face-smile-beam"></i>
+        <h3>No tasks yet</h3>
+        <p>Add your first task and get productive.</p>
+      </div>
+    </section>
+  </main>
+
+  <button id="mobileAddBtn" class="mobile-add-btn" aria-label="Focus task input">
+    <i class="fa-solid fa-plus"></i>
+  </button>
+
+  <div id="toast" class="toast"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
